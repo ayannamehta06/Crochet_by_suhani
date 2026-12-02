@@ -748,9 +748,21 @@
             Phone number
             <input id="order-phone" type="tel" required>
           </label>
+                    <label>
+            House number
+            <input id="order-house" required>
+          </label>
           <label>
-            Delivery address
+            Area / street / landmark
             <textarea id="order-address" required></textarea>
+          </label>
+          <label>
+            District
+            <input id="order-district" required>
+          </label>
+          <label>
+            State
+            <input id="order-state" required>
           </label>
           <label>
             Note (optional)
@@ -799,19 +811,19 @@
         <h2 class="section-title handwritten">Questions</h2>
         <details>
           <summary>How long does an order take?</summary>
-          <p>[Answer]</p>
+          <p>For delivery it takes 3 to 5 days and making the order depends on product </p>
         </details>
         <details>
           <summary>Do you ship everywhere?</summary>
-          <p>[Answer]</p>
+          <p>all over India</p>
         </details>
         <details>
           <summary>How do I pay?</summary>
-          <p>[Answer]</p>
+          <p>Prepaid (online)</p>
         </details>
         <details>
           <summary>How do I wash my crochet?</summary>
-          <p>[Answer]</p>
+          <p>Water and any soap nd then burn the ends by lighter</p>
         </details>
       </div>
     </section>
@@ -1208,7 +1220,8 @@
       const itemNames = basket.map(function (id) { return products[id].name; }).join(", ");
       const message = "Hi Suhani! New order from " + $("order-name").value +
                       " (" + $("order-phone").value + "). Items: " + itemNames +
-                      ". Address: " + $("order-address").value +
+                                            ". Address: " + $("order-house").value + ", " + $("order-address").value +
+                       ", " + $("order-district").value + ", " + $("order-state").value +
                       ". Note: " + ($("order-note").value || "-");
 
       openWhatsApp(message);
