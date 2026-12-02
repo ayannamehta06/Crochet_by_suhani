@@ -1001,10 +1001,10 @@
 
 
     // ---------- SETTINGS ----------
-    const WHATSAPP_NUMBER = "916378687818";   // country code + number, no spaces or +
+    const WHATSAPP_NUMBER = "916378687818","919352157716";   
     const PAGES = ["home", "about", "shop", "checkout", "custom", "contact"];
 
-    // What the shop currently shows, and which product ids are in the basket
+    
     let selectedCategory = "All";
     let basket = [];
 
@@ -1114,9 +1114,12 @@
 
     // ---------- 4. WHATSAPP ----------
     // Opens WhatsApp chat with the message already typed
-    function openWhatsApp(message) {
-      const link = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message);
-      window.open(link, "_blank");
+   function openWhatsApp(message) {
+  WHATSAPP_NUMBERS.forEach(function (number) {
+    const link = "https://wa.me/" + number + "?text=" + encodeURIComponent(message);
+    window.open(link, "_blank");
+  });
+}
     }
 
 
